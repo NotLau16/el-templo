@@ -17,13 +17,13 @@ export default function CartDrawer() {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const canSend = items.length > 0 && !(mode === "envio" && address.trim() === "");
+  const canSend = items.length > 0 && name.trim() !== "" && !(mode === "envio" && address.trim() === "");
 
   function send() {
     const lines = items.map((i) => `• ${i.qty}x ${i.name}${i.size ? ` (${i.size})` : ""} – ${ars(i.qty * i.price)}`);
     const parts: (string | null)[] = [
       "🔥 *Nuevo pedido – El Templo*",
-      name.trim() ? `👤 ${name.trim()}` : null,
+      `👤 ${name.trim()}`,
       mode === "retiro" ? "🏪 Retiro en el local (Ituzaingó 498)" : `🛵 Envío a: ${address.trim()}`,
       "", "🥪 *Pedido:*", ...lines, "",
       `💰 *Total: ${ars(total)}*`,
@@ -93,8 +93,8 @@ export default function CartDrawer() {
                 ))}
               </div>
               {mode === "retiro" && <p className="-mt-3 text-xs text-carbon/60">Retirás en Ituzaingó 498, esquina Rondeau.</p>}
-              {mode === "envio" && <input className={field} placeholder="Dirección de entrega (obligatoria)" value={address} onChange={(e) => setAddress(e.target.value)} />}
-              <input className={field} placeholder="Tu nombre (opcional)" value={name} onChange={(e) => setName(e.target.value)} />
+              {mode === "envio" && <input className={field} required placeholder="Dirección de entrega (obligatoria)" value={address} onChange={(e) => setAddress(e.target.value)} />}
+              <input className={field} required aria-required="true" placeholder="Tu nombre (obligatorio)" value={name} onChange={(e) => setName(e.target.value)} />
               <textarea className={field} rows={2} placeholder='Notas (ej: "sin pepinos", "pago con transferencia")' value={notes} onChange={(e) => setNotes(e.target.value)} />
             </div>
 
@@ -103,6 +103,15 @@ export default function CartDrawer() {
                 <span className="font-semibold">Total</span>
                 <span className="font-impact text-3xl">{ars(total)}</span>
               </div>
+              {items.length > 0 && !canSend && (
+                <p className="text-xs font-medium text-vino">
+                  {name.trim() === "" && mode === "envio" && address.trim() === ""
+                    ? "Completá tu nombre y dirección para enviar el pedido."
+                    : name.trim() === ""
+                      ? "Completá tu nombre para enviar el pedido."
+                      : "Completá la dirección de entrega para enviar el pedido."}
+                </p>
+              )}
               <button onClick={send} disabled={!canSend} className="flex w-full items-center justify-center gap-2 rounded-full bg-fresco py-3.5 font-bold text-white transition active:scale-[.98] disabled:opacity-40">
                 <Send size={18} /> Enviar pedido por WhatsApp
               </button>
