@@ -1,10 +1,9 @@
-import { MapPin, MessageCircle, Instagram } from "lucide-react";
-import { WEEK, WA_LINK, IG_LINK, MAPS_LINK } from "@/lib/utils";
+import { MapPin } from "lucide-react";
+import { WEEK, MAPS_LINK } from "@/lib/utils";
 
 export default function LocationSection() {
-  const btn = "flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold";
   return (
-    <section id="ubicacion" className="bg-vino-dark py-16 text-crema">
+    <section id="ubicacion" className="relative z-0 isolate bg-vino-dark pb-20 pt-16 text-crema">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2">
         <div>
           <h2 className="font-impact text-5xl uppercase">Encontrá el templo</h2>
@@ -17,14 +16,12 @@ export default function LocationSection() {
             ))}
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className={`${btn} bg-fresco text-white`}><MessageCircle size={16} /> WhatsApp</a>
-            <a href={IG_LINK} target="_blank" rel="noopener noreferrer" className={`${btn} border border-crema/40`}><Instagram size={16} /> Instagram</a>
-            <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className={`${btn} bg-oro text-carbon`}><MapPin size={16} /> Cómo llegar</a>
+            <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-oro px-5 py-3 text-sm font-bold text-carbon transition hover:brightness-110"><MapPin size={16} /> Cómo llegar</a>
           </div>
         </div>
         <iframe title="Mapa de El Templo Sandwichería" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
           src="https://www.google.com/maps?q=Ituzaing%C3%B3+498,+C%C3%B3rdoba,+Argentina&output=embed"
-          className="h-80 w-full rounded-2xl border-0 md:h-full md:min-h-[26rem]" />
+          className="relative z-0 h-80 w-full rounded-2xl border-0 md:h-full md:min-h-[26rem]" />
       </div>
     </section>
   );

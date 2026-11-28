@@ -10,6 +10,7 @@ const LINKS = [
   { href: "#trasnoche", label: "Trasnoche" },
   { href: "#resenas", label: "Reseñas" },
   { href: "#ubicacion", label: "Ubicación" },
+  { href: "#redes", label: "Redes" },
 ];
 
 function LiveStatus() {
@@ -32,7 +33,7 @@ function LiveStatus() {
 export default function Navbar() {
   const { count, setOpen } = useCart();
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-vino-dark/95 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-vino-dark">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
         <a href="#top" className="flex items-center gap-2.5" aria-label="El Templo Sandwichería">
           <SafeImg src="/images/logo.png" alt="Logo El Templo Sandwichería" className="h-10 w-10 rounded-full object-contain shadow-md ring-1 ring-oro/40" />
