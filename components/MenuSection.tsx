@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Plus } from "lucide-react";
 import { MENU, type Sandwich, type Size } from "@/data/menu";
 import { useCart } from "./CartProvider";
 import { ars } from "@/lib/utils";
@@ -14,11 +14,25 @@ const FILTERS: { id: string; label: string; fn: (s: Sandwich) => boolean }[] = [
 ];
 
 function Card({ s, forceMini }: { s: Sandwich; forceMini: boolean }) {
-  const { add, setOpen } = useCart();
+  const { items, add } = useCart();
   const [pick, setPick] = useState<Size>("Clásico");
+  const [justAdded, setJustAdded] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+
   const isUnit = s.group === "extra";
   const size: Size = forceMini && s.mini ? "Mini" : s.mini ? pick : "Clásico";
   const price = size === "Mini" && s.mini ? s.mini : s.classic;
+  const itemKey = `${s.id}-${isUnit ? "u" : size}`;
+  const inCartQty = items.find((i) => i.key === itemKey)?.qty ?? 0;
+
+  function handleAdd() {
+    add({ id: s.id, name: s.name, size: isUnit ? null : size, price });
+    setJustAdded(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setJustAdded(false), 1200);
+  }
 
   return (
     <article className="flex flex-col rounded-2xl border border-vino/15 bg-[#FFFBF2] p-5">
@@ -44,11 +58,17 @@ function Card({ s, forceMini }: { s: Sandwich; forceMini: boolean }) {
       )}
       {!isUnit && !s.mini && <p className="mt-1.5 text-xs text-carbon/50">Solo en versión clásica</p>}
 
-      <div className="mt-4 flex items-center justify-between">
+      <div className="mt-4 flex items-center justify-between gap-2">
         <span className="font-impact text-3xl tracking-wide">{ars(price)}</span>
-        <button onClick={() => { add({ id: s.id, name: s.name, size: isUnit ? null : size, price }); setOpen(true); }}
-          className="flex items-center gap-1.5 rounded-full bg-carbon px-4 py-2.5 text-sm font-bold text-crema transition hover:bg-vino active:scale-95">
-          <Plus size={16} /> Agregar al pedido
+        <button onClick={handleAdd} aria-label={`Agregar ${s.name} al pedido`}
+          className={`flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-bold transition active:scale-95 ${justAdded ? "bg-fresco text-white" : "bg-carbon text-crema hover:bg-vino"}`}>
+          {justAdded ? <Check size={16} /> : <Plus size={16} />}
+          <span>{justAdded ? "Agregado" : "Agregar"}</span>
+          {inCartQty > 0 && (
+            <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-oro px-1.5 text-[11px] font-extrabold text-carbon">
+              {inCartQty}
+            </span>
+          )}
         </button>
       </div>
     </article>

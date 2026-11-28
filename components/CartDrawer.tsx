@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Minus, Plus, X, Send } from "lucide-react";
+import { Minus, Plus, ShoppingBag, X, Send } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { ars, WA_NUMBER } from "@/lib/utils";
 
 export default function CartDrawer() {
-  const { items, total, open, setOpen, change, clear } = useCart();
+  const { items, count, total, open, setOpen, change, clear } = useCart();
   const [mode, setMode] = useState<"retiro" | "envio">("retiro");
   const [address, setAddress] = useState("");
   const [name, setName] = useState("");
@@ -36,13 +36,31 @@ export default function CartDrawer() {
   const field = "w-full rounded-xl border border-vino/20 bg-white px-3 py-2.5 text-sm outline-none focus:border-vino";
 
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div key="bg" className="fixed inset-0 z-50 bg-carbon/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
-          <motion.aside key="panel" role="dialog" aria-label="Tu pedido"
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-crema shadow-2xl"
-            initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "tween", duration: 0.28 }}>
+    <>
+      <AnimatePresence>
+        {!open && count > 0 && (
+          <motion.button
+            key="floating-cart"
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            onClick={() => setOpen(true)}
+            aria-label={`Ver carrito, ${count} ítems, total ${ars(total)}`}
+            className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-vino px-5 py-3.5 text-sm font-bold text-crema shadow-[0_12px_30px_rgba(18,16,16,0.45)] ring-2 ring-oro/70 transition hover:bg-vino-dark active:scale-95"
+          >
+            <ShoppingBag size={18} className="text-oro" />
+            <span>Ver carrito ({count})</span>
+            <span className="rounded-full bg-oro px-2.5 py-0.5 font-impact text-base tracking-wide text-carbon">{ars(total)}</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div key="bg" className="fixed inset-0 z-50 bg-carbon/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
+            <motion.aside key="panel" role="dialog" aria-label="Tu pedido"
+              className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-crema shadow-2xl"
+              initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "tween", duration: 0.28 }}>
             <div className="flex items-center justify-between border-b border-vino/15 p-4">
               <h2 className="font-display text-2xl font-bold italic text-vino">Tu pedido</h2>
               <button onClick={() => setOpen(false)} aria-label="Cerrar" className="rounded-full p-2 hover:bg-vino/10"><X size={20} /></button>
@@ -90,9 +108,10 @@ export default function CartDrawer() {
               </button>
               {items.length > 0 && <button onClick={clear} className="w-full text-center text-xs text-carbon/60 underline">Vaciar pedido</button>}
             </div>
-          </motion.aside>
-        </>
-      )}
-    </AnimatePresence>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
