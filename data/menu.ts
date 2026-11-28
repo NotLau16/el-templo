@@ -24,5 +24,5 @@ export const MENU: Sandwich[] = [
   { id: "adiccion", name: "Adicción", classic: 12500, mini: 6500, image: "/images/sandwiches/adiccion.jpg", group: "clasico", ingredients: "Pasta de queso azul, rúcula, bondiola, queso tybo, peras asadas." },
   { id: "lujuria", name: "Lujuria", classic: 15000, tag: "Bien cargado", image: "/images/sandwiches/lujuria.jpg", group: "clasico", ingredients: "Lactonesa de mostaza, lechuga, tomate, milanesa de carne, huevo." },
   { id: "eden", name: "Edén", classic: 12500, mini: 7000, image: "/images/sandwiches/eden.jpg", group: "clasico", ingredients: "Salsa césar, lechuga, tomate, pollo desmechado, palta." },
-  { id: "ensalada", name: "Ensalada Suprema", classic: 8000, tag: "Opción fresca del día", group: "extra", ingredients: "La opción fresca del día. Consultá los ingredientes por WhatsApp." },
+  { id: "ensalada", name: "Ensalada Suprema", classic: 8000, tag: "Opción fresca del día", image: "/images/sandwiches/ensalada.jpg", group: "extra", ingredients: "La opción fresca del día. Consultá los ingredientes por WhatsApp." },
 ];
