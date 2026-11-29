@@ -46,7 +46,7 @@ export default function CartDrawer() {
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             onClick={() => setOpen(true)}
             aria-label={`Ver carrito, ${count} ítems, total ${ars(total)}`}
-            className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full bg-vino px-5 py-3.5 text-sm font-bold text-crema shadow-[0_12px_30px_rgba(18,16,16,0.45)] ring-2 ring-oro/70 transition hover:bg-vino-dark active:scale-95"
+            className="fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-full bg-vino px-4 py-3 text-sm font-bold text-crema shadow-[0_12px_30px_rgba(18,16,16,0.45)] ring-2 ring-oro/70 transition hover:bg-vino-dark active:scale-95 sm:bottom-5 sm:right-5 sm:gap-3 sm:px-5 sm:py-3.5"
           >
             <ShoppingBag size={18} className="text-oro" />
             <span>Ver carrito ({count})</span>
@@ -98,7 +98,7 @@ export default function CartDrawer() {
               <textarea className={field} rows={2} placeholder='Notas (ej: "sin pepinos", "pago con transferencia")' value={notes} onChange={(e) => setNotes(e.target.value)} />
             </div>
 
-            <div className="space-y-3 border-t border-vino/15 p-4">
+            <div className="space-y-3 border-t border-vino/15 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <div className="flex items-center justify-between">
                 <span className="font-semibold">Total</span>
                 <span className="font-impact text-3xl">{ars(total)}</span>

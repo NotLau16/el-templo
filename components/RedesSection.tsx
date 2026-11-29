@@ -30,17 +30,17 @@ const CHANNELS = [
 
 export default function RedesSection() {
   return (
-    <section id="redes" className="border-t border-vino/10 bg-crema py-16 text-carbon">
+    <section id="redes" className="border-t border-vino/10 bg-crema py-12 text-carbon sm:py-16">
       <div className="mx-auto max-w-6xl px-4">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-vino">Conectá con El Templo</p>
-          <h2 className="mt-2 font-impact text-5xl uppercase text-vino-dark sm:text-6xl">Nuestras redes</h2>
-          <p className="mt-2 text-carbon/75">
+          <h2 className="mt-2 font-impact text-4xl uppercase text-vino-dark sm:text-5xl lg:text-6xl">Nuestras redes</h2>
+          <p className="mt-2 text-sm text-carbon/75 sm:text-base">
             Escribinos directo por WhatsApp o seguinos en Instagram para enterarte primero de las novedades y horarios de trasnoche.
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-5 sm:gap-6 md:grid-cols-2">
           {CHANNELS.map((c) => {
             const Icon = c.icon;
             return (
@@ -49,7 +49,7 @@ export default function RedesSection() {
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex flex-col justify-between rounded-3xl border p-7 transition duration-200 hover:-translate-y-1 ${c.cardClass}`}
+                className={`group flex flex-col justify-between rounded-3xl border p-5 transition duration-200 hover:-translate-y-1 sm:p-7 ${c.cardClass}`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">

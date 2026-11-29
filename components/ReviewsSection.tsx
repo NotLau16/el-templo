@@ -10,16 +10,16 @@ const REVIEWS = [
 
 export default function ReviewsSection() {
   return (
-    <section id="resenas" className="mx-auto max-w-6xl px-4 py-16">
+    <section id="resenas" className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-impact text-5xl uppercase text-vino-dark">Cinco estrellas, sin vueltas</h2>
-          <p className="mt-2 flex items-center gap-2 text-carbon/70">
+          <h2 className="font-impact text-4xl uppercase text-vino-dark sm:text-5xl">Cinco estrellas, sin vueltas</h2>
+          <p className="mt-2 flex items-center gap-2 text-sm text-carbon/70 sm:text-base">
             <span className="flex text-oro">{[0, 1, 2, 3, 4].map((i) => <Star key={i} size={18} fill="currentColor" />)}</span>
             <strong className="text-carbon">5.0</strong> · 44 reseñas en Google Maps
           </p>
         </div>
-        <div className="flex gap-3 text-sm font-semibold">
+        <div className="flex flex-wrap gap-3 text-sm font-semibold">
           <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="rounded-full border border-vino px-4 py-2 text-vino">Dejá tu reseña</a>
           <a href={IG_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-full bg-vino px-4 py-2 text-crema"><Instagram size={16} /> @eltemplo.sdwch</a>
         </div>
